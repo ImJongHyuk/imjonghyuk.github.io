@@ -1,6 +1,16 @@
 ---
 layout: default
 ---
+{%- capture section_keys -%}
+  {%- for section in site.data.resume -%}
+    {%- if section[0] == 'meta' or section[1].size == 0 -%}{%- continue -%}{%- endif -%}
+    {%- if site.jsonresume and site.jsonresume.size > 0 -%}
+      {%- unless site.jsonresume contains section[0] -%}{%- continue -%}{%- endunless -%}
+    {%- endif -%}
+    {{- section[0] -}}|
+  {%- endfor -%}
+{%- endcapture -%}
+{% assign section_keys = section_keys | split: '|' %}
 <header class="portfolio-page-heading">
   <h1 class="portfolio-title" data-toc-skip>
     {{ page.title }}
@@ -21,7 +31,19 @@ layout: default
 
 <div class="cv-layout{% if page.toc.sidebar == 'right' %} cv-layout-right{% endif %}">
   {% if page.toc and page.toc.sidebar %}
-    <nav id="toc-sidebar" class="sticky-top" aria-label="On this page"></nav>
+    <nav id="toc-sidebar" class="sticky-top" aria-label="On this page">
+      {% if section_keys.size > 0 %}
+        <ul class="nav navbar-nav">
+          {% for key in section_keys %}
+            <li class="nav-item">
+              <a class="nav-link" href="#{{ key }}">
+                {% if key == 'publications' %}Selected Publications{% else %}{{ key | capitalize }}{% endif %}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </nav>
   {% endif %}
   <article class="cv">
     {% unless site.data.resume %}
@@ -48,15 +70,9 @@ layout: default
       {% endfor %}
     {% else %}
       {% for data in site.data.resume %}
-        {% if site.jsonresume and site.jsonresume.size > 0 %}
-          {% unless site.jsonresume contains data[0] %}
-            {% continue %}
-          {% endunless %}
-        {% endif %}
-        {% if data[0] == 'meta' or data[1].size == 0 %} {% continue %} {% endif %}
-        <a class="anchor" id="{{ data[0] }}"></a>
+        {% unless section_keys contains data[0] %}{% continue %}{% endunless %}
         <div class="card cv-section">
-          <h2 class="card-title">
+          <h2 class="card-title" id="{{ data[0] }}">
             {% if data[0] == 'publications' %}
               Selected Publications
             {% else %}

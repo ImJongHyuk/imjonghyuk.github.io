@@ -197,10 +197,10 @@ for (const width of [320, 390, 768, 1346]) {
     }
 
     await work.click();
-    await expect(page).toHaveURL(/#work-1$/);
+    await expect(page).toHaveURL(/#work$/);
     await expect
       .poll(() =>
-        page.locator("#work-1").evaluate((heading) => {
+        page.locator("#work").evaluate((heading) => {
           const header = document.querySelector("#navbar").getBoundingClientRect();
           const { top } = heading.getBoundingClientRect();
           return top >= header.bottom - 1 && top < window.innerHeight;
@@ -259,6 +259,14 @@ for (const article of ["talk0", "talk1"]) {
 
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
+
+  test("the mobile CV contents links are available without JavaScript", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 844 });
+    await page.goto("/cv/");
+    await page.getByRole("navigation", { name: "On this page" }).getByRole("link", { name: "Work", exact: true }).click();
+    await expect(page).toHaveURL(/#work$/);
+    await expect(page.getByRole("heading", { name: "Work", exact: true })).toBeInViewport();
+  });
 
   test("repositories and publications remain readable", async ({ page }) => {
     await page.goto("/repositories/");

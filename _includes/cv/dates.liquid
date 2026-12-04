@@ -1,0 +1,8 @@
+{% if include.entry.startDate and include.entry.startDate != blank %}
+  {% assign start = include.entry.startDate | split: '-' | slice: 0, 2 | join: '.' %}
+  {% assign end = include.entry.endDate | split: '-' | slice: 0, 2 | join: '.' | default: 'Present' %}
+  <p>{{ start }} – {{ end }}</p>
+{% endif %}
+{% if include.entry.location %}
+  <p>{{ include.entry.location }}</p>
+{% endif %}

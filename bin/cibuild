@@ -1,1 +1,11 @@
+#!/bin/sh
+set -eu
+
+cd "$(dirname "$0")/.."
+export BUNDLE_FROZEN=true
+export JEKYLL_ENV=production
+
+npm run prepare-assets
 bundle exec jekyll build
+./node_modules/.bin/purgecss -c purgecss.config.js
+bundle exec ruby bin/check-site.rb

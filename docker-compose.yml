@@ -1,12 +1,9 @@
-# this file uses prebuilt image in dockerhub
 services:
   jekyll:
-    image: amirpourmand/al-folio:latest
     build: .
+    command: ["sh", "-c", "npm ci && npm run serve -- --host 0.0.0.0"]
     ports:
-      - 8080:8080
-      - 35729:35729
+      - "127.0.0.1:4000:4000"
     volumes:
       - .:/srv/jekyll
-    environment:
-      - JEKYLL_ENV=development
+      - /srv/jekyll/node_modules

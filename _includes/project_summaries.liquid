@@ -1,0 +1,16 @@
+<ul class="project-summaries">
+  {% for project in include.projects %}
+    <li>
+      <a class="project-summary-link" href="{{ project.url | relative_url }}">
+        {{ project.title | escape }}
+        <span aria-hidden="true">→</span>
+      </a>
+      <div>
+        <p>{{ project.description | escape }}</p>
+        {% if project.comparison.summary %}
+          <p class="project-summary-comparison">{{ project.comparison.summary | escape }}</p>
+        {% endif %}
+      </div>
+    </li>
+  {% endfor %}
+</ul>

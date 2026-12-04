@@ -1,3 +1,5 @@
+@use "variables" as *;
+
 /*******************************************************************************
  * Styles for the base elements of the theme.
  ******************************************************************************/
@@ -247,7 +249,6 @@ ul.task-list input[type="checkbox"] {
   box-shadow: none;
   border-bottom: 1px solid var(--global-divider-color);
   background-color: var(--global-bg-color);
-  opacity: 0.95;
 }
 
 .navbar .dropdown-menu {
@@ -517,7 +518,7 @@ footer.sticky-bottom {
 
   h1 {
     color: var(--global-theme-color);
-    font-size: 5rem;
+    font-size: clamp(2.4rem, 9vw, 5rem);
   }
 }
 
@@ -676,7 +677,7 @@ footer.sticky-bottom {
   }
 
   h2.bibliography {
-    color: var(--global-divider-color);
+    color: var(--global-text-color);
     border-top: 1px solid var(--global-divider-color);
     padding-top: 1rem;
     margin-top: 2rem;
@@ -736,14 +737,15 @@ footer.sticky-bottom {
           font-style: normal;
         }
 
-        > span.more-authors {
-          color: var(--global-text-color-light);
-          border-bottom: 1px dashed var(--global-text-color-light);
-          cursor: pointer;
+        .more-authors {
+          display: inline-block;
+          max-width: 100%;
+          vertical-align: top;
 
-          &:hover {
+          summary {
             color: var(--global-text-color);
-            border-bottom: 1px dashed var(--global-text-color);
+            cursor: pointer;
+            text-decoration: underline;
           }
         }
       }
@@ -1102,6 +1104,19 @@ nav[data-toggle="toc"] {
   z-index: 1;
 }
 
+@media (max-width: 575.98px) {
+  #toc-sidebar {
+    position: static;
+    height: auto;
+
+    > .nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-bottom: 1rem;
+    }
+  }
+}
+
 .echarts {
   height: 400px;
   width: 100%;
@@ -1177,6 +1192,15 @@ ninja-keys::part(ninja-input-wrapper) {
 
 .newsletter-form-input:focus {
   border-color: var(--global-theme-color) !important;
+}
+
+.bibsearch-form-input {
+  margin-right: 0;
+
+  &:focus-visible {
+    outline: 2px solid var(--global-text-color);
+    outline-offset: 2px;
+  }
 }
 
 .newsletter-form-button {

@@ -2,28 +2,22 @@
 layout: about
 title: About
 permalink: /
-subtitle: 13년째, 항상 연구하며 개발하고 있습니다.
+headline: Data Systems Engineer
+subtitle: DB와 클라우드의 스토리지를 개발했고, 지금은 기업 문서 검색과 AI 에이전트의 지식 시스템을 만듭니다. 데이터 프라이버시와 알고리즘 최적화를 연구해 박사학위를 받았습니다.
+description: Jong-Hyuk Im is a data systems engineer working on enterprise document processing and agent knowledge bases, with a background in distributed storage and applied cryptography.
 
 profile:
-  align: right
   image: comic-face.jpg
-  image_circular: true # crops the image to make it circular
-  more_info: >
-    email: jonghyuk_im@naver.com
 
 news: false # includes a list of news items
 selected_papers: true # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
 ---
 
-데이터 저장 기술과 프라이버시 보호에 관심이 많습니다.
+지금은 Dnotitia에서 기업 문서 검색과 에이전트용 지식 시스템을 개발합니다. Seahorse Cloud에서는 스캔 문서의 표를 검색해도 금액과 적용 구간을 함께 볼 수 있도록 문서 처리 엔진 vsync를 만들었습니다. 파일을 받는 게이트웨이와 문서·검색 API를 개발했고, 여러 Kubernetes 클러스터에 배포하는 작업도 이끌었습니다.
 
-2020년, 인하대학교에서 '데이터 프라이버시 강화'와 '알고리즘 최적화'를 주제로 박사학위를 취득하고,
-바이오인증·블록체인 등 다양한 실용 분야에 적용 가능한 프라이버시 강화 프로토콜을 동형·함수 암호, TEE 등의 기술을 기반으로 설계하고 구현 및 검증했습니다.
-동시에 다양한 보안 알고리즘 최적화 구현 과제를 주도하며 실무 역량을 쌓았습니다.
+AKB에서는 Git의 문서 이력을 PostgreSQL로 옮기고 하이브리드 검색을 개선했습니다. 사내 도구에서 자료를 가져와 검색할 수 있게 정리하고, 원본이 바뀌면 저장된 지식을 갱신하는 엔진도 처음부터 설계하고 구현했습니다.
 
-이후 보안 연구 역량을 바탕으로 클라우드 및 DB 전용 스토리지 시스템 개발, 고성능 백엔드와 클라우드 엔지니어링 등 산업 현장에서의 경험을 쌓으며 전문성을 확장해 왔습니다.
+Tmax에서는 Tibero·ZetaData의 분산 스토리지에서 무중단 백업과 블록 정합성 검증을 개발했습니다. 이후 Ceph 기반 클라우드 블록 스토리지의 재해 복구를 설계하고, 같은 백엔드가 Dell PowerFlex도 지원하도록 연동 컨트롤러를 개발했습니다.
 
-현재는 AI를 위한 벡터 스토리지를 개발하며, 급증하는 데이터의 효율적 처리와 프라이버시 이슈 해결을 위해 끊임없이 고민하고 있습니다.
-
-기술을 통해 사람들의 삶에 의미 있는 변화를 더하고 싶습니다.
+인하대학교에서 데이터 프라이버시와 암호 연산 최적화를 연구해 2020년에 컴퓨터공학 박사학위를 받았습니다. 스마트폰 얼굴 인증에서 암호화된 특징을 비교하는 연산과 복호화를 최적화했고, 시판 스마트미터의 데이터를 활용해 시간대별 사용량을 공개하지 않고도 요금을 계산하는 방법을 검증했습니다.

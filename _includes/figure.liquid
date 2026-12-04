@@ -1,6 +1,19 @@
-{% assign img_path = include.path | remove: '.jpg' | remove: '.jpeg' | remove: '.png' | remove: '.tiff' | remove: '.gif' %}
-{% assign parts = include.path | split: '.' %}
-{% assign ext = parts.last %}
+{% assign extension = include.path | split: '.' | last | prepend: '.' | downcase %}
+{% assign webp_sources = '' | split: ',' %}
+{% if site.imagemagick.enabled and site.imagemagick.input_formats contains extension and include.url == blank %}
+  {% assign extension_length = extension | size %}
+  {% assign stem_length = include.path | size | minus: extension_length %}
+  {% assign image_stem = include.path | slice: 0, stem_length %}
+  {% for width in site.imagemagick.widths %}
+    {% assign variant_url = image_stem | append: '-' | append: width | append: '.webp' | relative_url %}
+    {% assign variant_path = variant_url | remove_first: site.baseurl %}
+    {% assign variant = site.static_files | where: 'path', variant_path | first %}
+    {% if variant %}
+      {% capture srcset_entry %}{{ variant_url }} {{ width }}w{% endcapture %}
+      {% assign webp_sources = webp_sources | push: srcset_entry %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
 
 <figure
   {% if include.slot %}
@@ -8,25 +21,11 @@
   {% endif %}
 >
   <picture>
-    <!-- Auto scaling with imagemagick -->
-    <!--
-      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
-      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
-    -->
-    {% if site.imagemagick.enabled %}
+    {% if webp_sources.size > 0 %}
       <source
-        class="responsive-img-srcset"
-        {% if ext == '.jpg' or ext == '.jpeg' or ext == '.png' or ext == '.tiff' or ext == '.gif' %}
-          srcset="{% for i in site.imagemagick.widths %}{{ img_path | relative_url }}-{{ i }}.webp {{i}}w,{% endfor %}"
-          type="image/webp"
-        {% else %}
-          srcset="{{ include.path | relative_url }}"
-        {% endif %}
-        {% if include.sizes %}
-          sizes="{{include.sizes}}"
-        {% else %}
-          sizes="95vw"
-        {% endif %}
+        type="image/webp"
+        srcset="{{ webp_sources | join: ', ' }}"
+        sizes="{{ include.sizes | default: '95vw' | strip | escape }}"
       >
     {% endif %}
     <img

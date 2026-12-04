@@ -2,6 +2,33 @@
  * Style overrides for distill blog posts.
  ******************************************************************************/
 
+html.distill-page {
+  font-size: 100%;
+}
+
+.distill {
+  d-title,
+  d-byline,
+  d-article,
+  d-appendix,
+  d-footnote-list,
+  d-citation-list {
+    grid-template-columns:
+      [screen-start page-start kicker-start text-start gutter-start middle-start] minmax(0, 1fr)
+      [screen-end page-end kicker-end text-end gutter-end middle-end];
+    column-gap: 0;
+  }
+
+  d-title {
+    padding-top: 0;
+    word-break: keep-all;
+
+    h1 {
+      text-wrap: balance;
+    }
+  }
+}
+
 d-byline {
   border-top-color: var(--global-divider-color) !important;
 }
@@ -111,25 +138,13 @@ d-article {
   }
 
   d-contents {
-    align-self: start;
-    grid-column: 1 / 4;
-    grid-row: auto / span 4;
-    justify-self: end;
-    margin-top: 0em;
-    padding-left: 2em;
-    padding-right: 3em;
-    border-right: 1px solid var(--global-divider-color);
-    width: calc(max(70%, 300px));
-    margin-right: 0px;
-    margin-top: 0em;
-    display: grid;
-    grid-template-columns:
-      minmax(8px, 1fr) [toc] auto
-      minmax(8px, 1fr) [toc-line] 1px
-      minmax(32px, 2fr);
+    display: block;
+    grid-column: text;
+    margin: 0 0 1.25rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--global-divider-color);
 
     nav {
-      grid-column: toc;
       font-size: initial;
       a {
         border-bottom: none !important;
@@ -163,10 +178,6 @@ d-article {
     }
     .figcaption {
       line-height: 1.4em;
-    }
-    toc-line {
-      border-right: 1px solid var(--global-divider-color);
-      grid-column: toc-line;
     }
   }
 
@@ -312,24 +323,6 @@ d-appendix {
 
     blockquote {
       font-size: 1.35rem !important;
-    }
-  }
-}
-
-@media (max-width: 1024px) {
-  d-article {
-    d-contents {
-      display: block;
-      grid-column-start: 2;
-      grid-column-end: -2;
-      padding-bottom: 0.5em;
-      margin-bottom: 1em;
-      padding-top: 0.5em;
-      width: 100%;
-      border: 1px solid var(--global-divider-color);
-      nav {
-        grid-column: none;
-      }
     }
   }
 }

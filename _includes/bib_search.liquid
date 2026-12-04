@@ -1,4 +1,13 @@
 {% if site.bib_search %}
   <script src="{{ '/assets/js/bibsearch.js' | relative_url | bust_file_cache }}" type="module"></script>
-  <input type="text" id="bibsearch" spellcheck="false" autocomplete="off" class="search bibsearch-form-input" placeholder="Type to filter">
+  <div id="bibsearch-controls" hidden>
+    <div class="bibsearch-heading">
+      <label for="bibsearch">Filter publications</label>
+      <p id="bibsearch-status" role="status"></p>
+    </div>
+    <div class="bibsearch-field">
+      <input type="text" id="bibsearch" spellcheck="false" autocomplete="off" class="search bibsearch-form-input">
+      <button type="button" id="bibsearch-clear" hidden>Clear filter</button>
+    </div>
+  </div>
 {% endif %}

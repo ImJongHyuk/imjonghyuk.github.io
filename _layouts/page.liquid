@@ -9,8 +9,8 @@ layout: default
 {% endif %}
 
 <div class="post">
-  <header class="post-header">
-    <h1 class="post-title">{{ page.title }}</h1>
+  <header class="{% if page.portfolio_heading %}portfolio-page-heading{% else %}post-header{% endif %}">
+    <h1 class="{% if page.portfolio_heading %}portfolio-title{% else %}post-title{% endif %}">{{ page.title }}</h1>
     <p class="post-description">{{ page.description }}</p>
   </header>
 

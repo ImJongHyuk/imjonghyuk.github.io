@@ -1,3 +1,7 @@
 _site/
 .git/
 assets/
+node_modules/
+assets/vendor/
+test-results/
+playwright-report/

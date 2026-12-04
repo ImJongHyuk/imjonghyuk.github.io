@@ -1,0 +1,31 @@
+---
+layout: default
+---
+<article class="project-case">
+  <a class="project-return" href="{{ '/projects/' | relative_url }}"><span aria-hidden="true">←</span> All projects</a>
+
+  <header class="portfolio-page-heading">
+    <h1 class="portfolio-title">{{ page.title | escape }}</h1>
+    <p class="post-description">{{ page.case_intro | default: page.description | escape }}</p>
+  </header>
+
+  <div class="project-case-body">{{ content }}</div>
+
+  {% if page.comparison.context or page.sources.size > 0 %}
+    <section class="project-sources" aria-labelledby="project-sources-heading">
+      <h2 id="project-sources-heading">관련 자료</h2>
+      {% if page.comparison.context %}
+        <p>{{ page.comparison.context | escape }}</p>
+      {% endif %}
+      {% if page.sources.size > 0 %}
+        <ul>
+          {% for source in page.sources %}
+            <li>
+              <a href="{{ source.url | relative_url | escape }}">{{ source.label | escape }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </section>
+  {% endif %}
+</article>

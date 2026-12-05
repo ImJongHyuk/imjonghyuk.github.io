@@ -95,13 +95,23 @@ html[data-theme="dark"] {
 
 .about-lede {
   grid-area: lede;
-  max-width: 26em;
+  max-width: 31em;
   color: var(--portfolio-muted);
   margin: 1rem 0 0;
   font-size: clamp(0.96rem, 1.6vw, 1.1rem);
   font-weight: 400;
   line-height: 1.7;
   word-break: keep-all;
+  scroll-margin-top: 5rem;
+
+  p {
+    color: inherit;
+    margin: 0;
+  }
+
+  p + p {
+    margin-top: 0.7em;
+  }
 }
 
 .about-links {
@@ -344,14 +354,9 @@ html[data-theme="dark"] {
   color: inherit;
 }
 
-.about-prose {
-  max-width: 38rem;
-  font-size: 1.025rem;
-  line-height: 1.85;
-  word-break: keep-all;
-}
-
 .about-contact {
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+
   p {
     color: var(--portfolio-muted);
     margin-bottom: 0.25rem;
@@ -382,6 +387,75 @@ html[data-theme="dark"] {
     color: var(--portfolio-muted);
     max-width: 39rem;
     margin: 0.8rem 0 0;
+  }
+}
+
+.writing-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 0.35rem 0.75rem;
+    align-items: baseline;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--global-divider-color);
+  }
+
+  time {
+    color: var(--portfolio-muted);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  a {
+    color: var(--global-text-color);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--global-divider-color);
+    text-underline-offset: 0.23em;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--global-theme-color);
+      text-decoration-color: currentColor;
+    }
+  }
+
+  p {
+    margin: 0.3rem 0 0;
+    color: var(--portfolio-muted);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    word-break: keep-all;
+  }
+
+  @media (max-width: 575px) {
+    li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+.portfolio-page-heading + article > .writing-list {
+  border-top: 1px solid var(--global-divider-color);
+}
+
+.writing-archive-links ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  list-style: none;
+  padding: 1rem 0 0;
+  margin: 0;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-size: 0.875rem;
   }
 }
 

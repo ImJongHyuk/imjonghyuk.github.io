@@ -24,26 +24,24 @@
   },
   "work": [
     {
-      "name": "Storage/Eng. Team, Dnotitia",
+      "name": "Dnotitia",
       "position": "Storage System Engineer",
       "url": "https://www.dnotitia.com/",
       "startDate": "2025-01-01",
       "endDate": "Present",
-      "summary": "Seahorse Cloud의 멀티모달 문서 처리 엔진 vsync와 스토리지·검색 API를 개발하고 Kubernetes 배포 자동화 프로젝트를 이끌었습니다. AKB에서는 PostgreSQL 문서 이력 저장소와 하이브리드 검색을 개선하고, 자료 수집과 지식 갱신을 처리하는 엔진을 처음부터 설계·구현했습니다.",
+      "summary": "Seahorse Cloud에서 스토리지에 올라온 파일을 벡터 검색에 쓸 수 있는 데이터로 바꾸는 엔진 vsync를 설계·구현했습니다. 업로드와 문서 처리를 분리하고, SaaS에서 검증한 버전을 고객망에도 배포할 수 있도록 자동화 개발을 이끌었습니다. AKB에서는 원본이 바뀌면 지식을 갱신하는 실행 엔진을 설계하고 공개 제품의 문서 이력 저장소를 PostgreSQL로 전환했습니다.",
       "highlights": [
-        "멀티모달 문서 처리와 검색",
-        "스토리지·플랫폼 API 개발",
-        "에이전트 워크플로 엔진 설계·구현",
-        "Kubernetes 배포 자동화"
+        "멀티모달 문서 처리와 벡터 검색",
+        "스토리지와 문서 처리의 독립 확장",
+        "지식 갱신과 문서 버전 관리"
       ]
     },
     {
-      "name": "Storage Team, Tmax Cloud",
+      "name": "Tmax Cloud · 클라우드 스토리지 개발",
       "position": "Software Engineer",
       "startDate": "2022-07-01",
       "endDate": "2024-11-26",
-      "summary": "IaaS 제품에서 클라우드 스토리지 서비스의 확장성과 성능을 향상시키기 위해 Ceph, SAN 등 다양한 스토리지 타입을 지원하는 클라우드 스토리지 백엔드를 개발하고 개선했습니다.",
-      "highlights": ["Distributed Storage System", "Backend Development"]
+      "summary": "가상 머신에 연결하는 블록 스토리지를 개발했습니다. 장애 뒤 가상 머신이 Ceph 복제본을 디스크로 다시 연결할 수 있도록 복구를 설계했고, 기존 볼륨 관리 방식으로 Dell PowerFlex도 쓸 수 있게 했습니다."
     },
     {
       "name": "Tmax Cloud · Tibero 스토리지 개발",
@@ -51,8 +49,7 @@
       "url": "https://www.tmaxtibero.com/",
       "startDate": "2020-07-01",
       "endDate": "2022-06-30",
-      "summary": "Tibero와 ZetaData에 쓰이는 분산 스토리지 백엔드에서 무중단 백업과 블록 정합성 검증을 개발했습니다. 별도의 DBMS 패치 관리·빌드·배포 자동화 TF에서 개발을 이끌었습니다.",
-      "highlights": ["Storage Backend System", "Tibero Active Storage", "ZetaData"]
+      "summary": "Tibero와 ZetaData에서 운영 중인 DB를 멈추지 않고 복제 볼륨으로 백업하는 기능을 설계·구현했습니다. 블록 데이터의 일치 여부를 검증하는 방식도 바꿨습니다. 별도의 7인 TF에서는 DBMS 패치 관리와 빌드·배포 자동화 개발을 이끌었습니다."
     }
   ],
   "education": [
@@ -168,7 +165,7 @@
       "publisher": "IEEE Transactions on Information Forensics and Security",
       "releaseDate": "2020-01",
       "url": "https://ieeexplore.ieee.org/document/8970309",
-      "summary": "공격자 모델로 Malicious 클라이언트와 Honest-but-Curious 서버에 대한 보안을 보장하는 스마트폰용 프라이버시 보호 얼굴 인증 시스템을 제안했습니다. 동형 암호 기반 유클리드 거리 계산과 블라인딩 기법을 통해 구현해, 최신 연구 대비 98.6배 성능을 향상시켰습니다."
+      "summary": "얼굴 특징을 암호화한 채 비교하는 연산을 개선하고 복호화를 병렬화했습니다. 같은 보안 가정과 기능을 갖춘 선행 방식 대비 인증 시간을 약 100분의 1로 줄였습니다. 실제 참가자 실험에서 스마트폰으로 1.3초 이내에 인증해 실시간 동작을 입증했습니다."
     },
     {
       "name": "Privacy-preserving peer-to-peer energy trading in blockchain-enabled smart grids using functional encryption",
@@ -201,51 +198,42 @@
   ],
   "projects": [
     {
-      "name": "Seahorse Cloud의 멀티모달 문서 처리 엔진과 플랫폼 API 개발",
+      "name": "Seahorse Cloud · 멀티모달 문서 처리 엔진 vsync",
       "url": "/projects/seahorse-cloud/",
       "highlights": [
-        "vsync에서 문서 형식별 판독 결과를 공통 색인 단계에 연결하고 표의 머리글과 보고서의 장·절 맥락을 검색 결과에 보존",
-        "대량 업로드가 다른 스토리지의 작업을 밀어내지 않도록 작업 배분을 개선하고, 판독 실패 페이지만 다시 처리하도록 구현",
-        "API 서버의 문서 판독 설정 및 테이블 준비 상태, API 게이트웨이의 임베딩 오류 전달 및 동시 업로드 중 검색 처리 개선"
+        "스캔 문서의 본문·표·그림과 구조화된 파일을 각 형식에 맞게 읽어 하나의 색인 과정으로 보내는 엔진을 설계·구현했습니다.",
+        "표의 행에 머리글을 붙이고, 본문에 장·절 경로를 남겨 검색 결과만 읽어도 원문의 맥락을 파악할 수 있게 했습니다.",
+        "이미 읽은 페이지를 먼저 색인하고 실패한 페이지만 다시 처리하도록 설계했습니다. 보존 기간이 지난 원본도 본문과 첨부의 색인이 모두 끝난 뒤에 삭제하도록 했습니다."
       ],
       "startDate": "2025-09-02",
       "endDate": "Present"
     },
     {
-      "name": "AKB의 문서 이력·검색 개선과 지식 갱신 엔진 개발",
+      "name": "AKB · 지식 갱신 엔진과 문서 저장소 설계",
       "url": "/projects/akb/",
       "highlights": [
-        "PostgreSQL 문서 이력 저장소 설계·구현 및 신규 설치 기본값 전환, 기존 Git 문서 이력과 접근 권한을 보존하는 이관 기능 개발",
-        "하이브리드 검색의 부분 실패 처리와 BM25 색인 정비 기능 구현",
-        "자료 수집과 지식 갱신 엔진을 처음부터 설계·구현하고, 개발 환경에서 워크스페이스별 인증 정보와 정책 분리를 검증",
-        "상주형 에이전트의 실행 상태를 저장하고, 검토와 권한 확인을 거친 문서 변경만 적용하도록 구현"
+        "AKB Flow를 처음부터 설계·구현했습니다. 자료를 수집하는 작업과 지식을 갱신하는 작업을 분리해, 중단된 갱신을 이어갈 수 있게 했습니다.",
+        "AKB Works의 초기 설계와 상주형 실행 구조를 맡았습니다. 에이전트가 제안한 문서 변경은 검토와 권한 확인을 거쳐 반영하도록 했습니다.",
+        "문서별로 동시 쓰기를 처리하는 PostgreSQL 저장소를 설계하고, Git의 문서 이력과 접근 권한을 보존하는 이관 절차를 구현했습니다. 신규 설치에는 PostgreSQL을 기본으로 릴리스했습니다.",
+        "BM25 키워드 색인 정리 중에도 검색할 수 있게 했습니다. 문서 100만 건 중 80만 건을 삭제한 재현 시험에서 정리 중 검색 응답 시간을 2.86초에서 1밀리초로 줄였습니다."
       ]
     },
     {
-      "name": "Seahorse Cloud의 원클릭 배포 파이프라인 및 표준화된 관리를 위한 통합 CLI 개발",
-      "summary": "Seahorse Cloud의 여러 리소스를 이형의 멀티-클러스터 환경을 위한 Git 기반의 배포 관리 및 표준화된 통합 CLI 개발",
+      "name": "Seahorse Cloud · SaaS와 고객망 배포 자동화",
+      "summary": "SaaS 환경에서 검증한 버전을 고객망에도 설치할 수 있도록 Kubernetes 배포 자동화를 설계했습니다.",
       "highlights": [
-        "프로젝트 리드 (총 2인)",
-        "Seahorse Cloud를 위한 오퍼레이터·서비스 배포 파이프라인 개발",
-        "통합 CLI로 신규 클러스터 온보딩을 분 단위로 단축하고 수작업 명령 90% 절감",
-        "클러스터 별 Overlay 기반 Kustomize 디렉토리 설계로 9개 오퍼레이터 및 13개 서비스를 클러스터별 오버레이로 분리",
-        "40+ 서브커맨드와 Tab 자동 완성 기능을 제공하는 표준화된 통합 CLI 구현",
-        "Helm + OLM을 통합 관리하는 하이브리드 오퍼레이터 스택 구현",
-        "Tech Stack: Kubernetes, Kustomize, OLM, Bash, EKS, Kind, Atlas"
+        "2인 팀에서 배포 자동화를 이끌었습니다. 9개 오퍼레이터와 13개 서비스의 환경별 설정을 분리하고 배포 절차는 하나로 묶었습니다.",
+        "신규 클러스터를 등록해 배포하기까지 걸리는 시간을 분 단위로 단축하고 수작업 명령 수를 90% 줄였습니다."
       ],
       "startDate": "2025-05-01",
       "endDate": "Present"
     },
     {
-      "name": "RAG SaaS 서비스인 Seahorse Cloud의 스토리지 및 임베딩 파이프라인 구축",
-      "summary": "이기종 Kubernetes 클러스터와 다양한 고객 요구에 대응하는 확장형 스토리지 및 임베딩 파이프라인을 구축하고, Seahorse Cloud 플랫폼에 완전 통합",
+      "name": "Seahorse Cloud · 스토리지 게이트웨이와 임베딩 처리",
+      "summary": "여러 저장소에 올라온 파일을 받아 임베딩 작업으로 넘기는 경로를 개발했습니다. 업로드와 임베딩 처리의 부하에 따라 각 구성 요소를 따로 늘릴 수 있게 했습니다.",
       "highlights": [
-        "개발 (총 3인)",
-        "Kafka 기반 온라인 임베딩 시스템의 수평 확장 실현",
-        "Rust 기반 멀티 프로토콜(S3/NFS/SFTP/WebDAV) 및 다양한 스토리지 백엔드 연동 모듈형 스토리지 게이트웨이 설계",
-        "s3s와 axum으로 S3 호환 업로드 API를 구현하고 저장소별 연동 코드를 분리",
-        "Python 제너레이터로 메모리 사용량 급증을 줄이고, 비동기 처리 적용 후 단일 코어 시험에서 기존 대비 3.2배의 처리량을 기록",
-        "Tech Stack: Rust, Python, Kafka, Redis, MinIO, vllm"
+        "3인 팀에서 Rust로 S3 호환 업로드를 개발했습니다. 저장소별 연결을 분리하고 임베딩 작업을 Kafka로 넘겨, 업로드와 문서 처리 용량을 따로 늘릴 수 있게 했습니다.",
+        "임베딩 처리를 비동기로 바꿨습니다. 단일 코어 시험에서 이전 방식 대비 처리량이 3.2배로 늘었습니다."
       ],
       "startDate": "2025-03-01",
       "endDate": "Present"
@@ -257,90 +245,62 @@
       "startDate": "2025-01-01"
     },
     {
-      "name": "플러그인 기반 미들웨어 상의 백엔드 서비스 개발을 위한 공통 라이브러리 개발 및 서비스 리팩토링",
-      "summary": "플러그인 기반 미들웨어 상의 백엔드 서비스 개발의 생산성, 보안성 및 유지보수성을 향상하기 위한 공통 라이브러리 개발",
+      "name": "백엔드 서비스의 데이터 접근과 문서화 공통화",
+      "summary": "서비스마다 반복하던 데이터 접근과 API 문서 생성을 공통 라이브러리로 옮겼습니다.",
       "highlights": [
-        "개발 리드 (총 5인)",
-        "서비스의 반복 코드를 80% 줄이고 문서 작업 시간을 제거해 생산성 향상",
-        "DAO, DTO, 서비스 로직에서 평균 80% 이상의 반복 코드를 제거",
-        "SQL 주입 방지, 에러 메시지를 통한 코드 정보 노출 방지 등 보안 요구 사항 반영",
-        "어노테이션 기반 OpenAPI 자동 문서화 기능 및 자동 배포 서버 개발",
-        "GitLab CI/CD 파이프라인 자동화 및 DinD 기반 Gitlab Runner 구축",
-        "Tech Stack: Java, SQL (Tibero), OpenAPI 3.0, GitLab CI/CD, Docker, Python"
+        "5인 팀에서 공통 라이브러리 개발을 이끌었습니다. 데이터 접근과 오류 응답에 같은 보안 기준을 적용하고 OpenAPI 문서 생성을 자동화했습니다.",
+        "적용한 서비스의 데이터 접근·변환·서비스 로직에서 반복 코드를 평균 80% 이상 줄였습니다."
       ],
       "startDate": "2024-08-01",
       "endDate": "2024-11-01"
     },
     {
-      "name": "IT 인프라 가상화를 위한 Ceph 기반 클라우드 스토리지 백엔드 시스템 개발",
-      "summary": "Ceph 기반 클라우드 스토리지 시스템 개발 및 CSAP 요건 준수, 특정 스토리지 타입 지원 등 다양한 요구사항에 따른 바이너리 배포 프로세스 최적화",
+      "name": "Tmax Cloud · Ceph 기반 블록 스토리지와 재해 복구",
+      "url": "/projects/tmax-cloud-storage/",
+      "summary": "가상 머신의 디스크로 쓰는 블록 스토리지와 장애 후 연결 복구를 개발했습니다.",
       "highlights": [
-        "개발 (총 6인)",
-        "스토리지 백엔드의 재해 복구 기능 개발, VM 이미지 검증 성능 개선",
-        "대시보드, 스토리지 노드 및 로그 관련 API와 블록 스토리지의 VM 매핑 및 미러링 API 서비스 구현",
-        "메타 정합성을 유지하며 데이터 손실을 최소화하기 위한 DR 로직을 설계 및 개발",
-        "Slack 연동 MR 생성 및 리뷰어 배정 시스템을 FastAPI로 구축하여 MR 검증 시간을 단축",
-        "Gradle 의존성 최적화로 풀빌드 속도를 3.2배 향상하고 바이너리 크기 41.4% 축소",
-        "Tech Stack: Java, C++, SQL (Tibero), Gradle, Ceph, FastAPI, Gitlab, Slack Webhook"
+        "6인 팀에서 Ceph 기반 블록 스토리지를 새로 개발하고, 가상 머신의 디스크 연결과 볼륨 복제 기능을 맡았습니다.",
+        "장애 후 가상 머신이 복제본을 다시 사용할 수 있도록 Ceph의 복제 상태와 클라우드의 볼륨 연결 정보를 함께 맞추는 복구 로직을 설계·구현했습니다."
       ],
       "startDate": "2022-07-01",
       "endDate": "2024-11-01"
     },
     {
-      "name": "IT 인프라 가상화를 위한 스토리지 백엔드 시스템 확장: Dell PowerFlex 솔루션 추가 지원",
-      "summary": "스토리지 백엔드 시스템에 신규 스토리지 타입인 Dell PowerFlex의 통합 가능성을 검토하고, 관련 기능 개발 및 검증",
+      "name": "Tmax Cloud · Dell PowerFlex 연동",
+      "summary": "가상 머신의 기존 볼륨 관리 흐름에서 Dell PowerFlex를 선택할 수 있게 했습니다.",
       "highlights": [
-        "개발 (총 3인)",
-        "Dell PowerFlex 컨트롤러 개발을 1차 데드라인 대비 25.8% 단축",
-        "Dell PowerFlex의 아키텍처 및 재해 복구(DR) 기능 설계 문서를 분석해 요약 문서를 작성",
-        "PowerFlex API 인증 절차와 블록 디바이스 관리, VM 매핑 등 관련 REST API 기능 조사",
-        "토큰 만료 시간과 멀티스레딩을 고려한 JWT 인증 토큰 갱신 방안을 설계",
-        "Tech Stack: Java, Dell PowerFlex, JWT, REST API"
+        "3인 팀에서 클라우드의 디스크 생성·연결 요청을 PowerFlex에서 처리하는 컨트롤러를 개발하고, PowerFlex의 재해 복구 구조를 분석했습니다."
       ],
       "startDate": "2024-04-01",
       "endDate": "2024-05-01"
     },
     {
-      "name": "Proactor 구조의 고성능·고확장성 비동기 서버 라이브러리 개발",
-      "summary": "게이트웨이 및 Ceph 컨트롤러 같은 외부 컨트롤러 개발에 활용할, 자원 효율적인 C++ 기반 비동기 서버 라이브러리 설계 및 구현",
+      "name": "스토리지 컨트롤러용 C++ 비동기 서버 라이브러리",
+      "summary": "스토리지 연동에 재사용하는 비동기 I/O 라이브러리의 자원 사용량을 줄였습니다.",
       "highlights": [
-        "프로젝트 리드 (총 2인)",
-        "hybrid lock-free queue 및 fiber 기반 멀티스레딩을 도입하여 busy waiting 제거",
-        "CPU 사용률 약 91% 절감",
-        "Proactor 아키텍처를 적용해 이벤트 처리를 단순화하고 스레드 busy waiting 문제를 해소",
-        "Hybrid Lock-Free Queue를 설계하여 대기 CPU 사용률을 91% 감소(4% → 0.35%)",
-        "Fiber 기반 멀티스레딩 구조를 도입해 I/O 집약 작업과 CPU 바운드 작업을 분리",
-        "Tech Stack: C++, Boost, librados, librbd, Valgrind, pidstat, perf"
+        "2인 팀에서 개발을 이끌었습니다. I/O 완료 이벤트를 처리하는 구조와 실행 대기열을 바꿔, 스레드가 작업을 반복해서 확인하며 CPU를 쓰는 문제를 줄였습니다.",
+        "대기 상태에서 측정한 CPU 사용률을 4%에서 0.35%로 줄였습니다."
       ],
       "startDate": "2022-08-01",
       "endDate": "2023-09-01"
     },
     {
-      "name": "DBMS 전용 고성능 분산 스토리지 백엔드 시스템 안정화 및 고도화",
-      "summary": "Tibero(DBMS)와 On-premise 제품인 ZetaData의 스토리지 백엔드 시스템인 Tibero Active Storage 백엔드 시스템의 안정화 및 고도화",
+      "name": "Tibero Active Storage · 무중단 백업과 데이터 검증",
+      "url": "/projects/tibero-active-storage/",
+      "summary": "Tibero와 ZetaData의 데이터베이스 스토리지에서 백업과 데이터 검증을 설계·구현했습니다.",
       "highlights": [
-        "개발 (총 5인)",
-        "DBMS 전용 스토리지 백엔드 시스템의 고객 이슈 해결 및 요구사항 반영",
-        "Hot backup 기능 개발로 안정성 강화, 정합성 검증 성능 53배 이상 향상",
-        "여러 고객사에 배포된 다양한 바이너리 및 운영 환경에 따라 발생한 이슈 분석 및 개선 패치 생성·배포",
-        "BCV 기반의 데이터 복제 기능을 활용하여 무중단 데이터 백업(Hot backup) 기능 설계 및 개발",
-        "비암호학적 해시 기반 경량 머클 검증 도입으로 블록 정합성 검증 기능을 개선해 검증 속도를 53배 향상",
-        "Tech Stack: C, DBMS (Tibero), Linux (Async I/O, Shared Memory, etc.), Infiniband (RDMA), Solaris"
+        "5인 팀에서 운영 데이터베이스는 기존 볼륨을 계속 사용하고, 백업은 복제 볼륨에서 수행하도록 설계·구현했습니다.",
+        "블록별 해시를 트리로 묶어 값이 다른 구간을 좁혀 가며 비교했습니다. 기존 검증 방식과 비교한 시험에서 검증 속도가 약 53배 빨라졌습니다."
       ],
       "startDate": "2020-07-01",
       "endDate": "2022-06-01"
     },
     {
-      "name": "DBMS 패치 관리 및 빌드·배포 자동화 시스템 개발 Task Force",
-      "summary": "DBMS 제품의 복잡한 패치 및 바이너리 정보를 효율적으로 관리하고, 유지 보수성을 향상시키기 위한 DevOps 백오피스 제품의 프로토타입 설계 및 구현",
+      "name": "Tmax Cloud · DBMS 패치 관리와 빌드·배포 자동화",
+      "summary": "여러 DBMS 버전에 패치가 어떻게 적용되고 합쳐졌는지 추적하는 시스템을 개발했습니다.",
       "highlights": [
-        "개발 리드 (총 7인)",
-        "시스템 구조 설계와 개발 업무 총괄, DB/백엔드 중심의 초기 제품 개발",
-        "신규 패치 관리 규칙 도출 및 38,000개 기존 패치 정보 이관",
-        "패치 생성·병합 규칙을 재설계하고, 복잡한 패치 관계와 이력을 효율적으로 관리할 수 있는 데이터 구조를 구축",
-        "Redis 캐시를 도입하고 RDB 스키마를 최적화해 D3.js 기반 패치 그래프 조회 성능을 최대 116배 향상",
-        "Docker 기반의 분산 바이너리 빌드 및 배포 시스템을 구축",
-        "Tech Stack: js, express.js (Sequelize), MariaDB, Redis, Go, svn, git"
+        "7인 TF에서 개발을 이끌었습니다. 패치 생성·병합 규칙과 버전 사이의 관계를 기록하는 데이터 구조를 설계했습니다.",
+        "기존 패치 정보 3만 8천 건을 새 체계로 옮기고, 바이너리를 여러 서버에서 빌드하고 배포하는 기능을 구축했습니다."
       ],
       "startDate": "2020-08-01",
       "endDate": "2021-04-01"

@@ -21,7 +21,7 @@ layout: default
     </div>
   {% endif %}
 
-  <p class="about-lede">{{ page.subtitle }}</p>
+  <div class="about-lede" id="background-title">{{ content }}</div>
 
   <nav class="about-links" aria-label="Highlights">
     {% if featured_projects.size > 0 %}
@@ -53,12 +53,28 @@ layout: default
   </section>
 {% endif %}
 
-<section class="about-section" aria-labelledby="background-title">
-  <div class="about-section-heading">
-    <h2 id="background-title">Background</h2>
-  </div>
-  <div class="about-prose">{{ content }}</div>
-</section>
+{% assign latest_note = site.posts.first %}
+{% if latest_note %}
+  {% assign writing_pick = site.posts | where: 'writing_pick', true | first %}
+  {% assign writing_highlights = '' | split: ',' | push: latest_note %}
+  {% if writing_pick and writing_pick.url != latest_note.url %}
+    {% assign writing_highlights = writing_highlights | push: writing_pick %}
+  {% endif %}
+  <section class="about-section" aria-labelledby="writing-title">
+    <div class="about-section-heading">
+      <h2 id="writing-title">Writing</h2>
+      <a href="{{ '/blog/' | relative_url }}">All notes <span aria-hidden="true">→</span></a>
+    </div>
+    <ul class="writing-list">
+      {% for note in writing_highlights %}
+        <li>
+          <time datetime="{{ note.date | date: '%Y-%m-%d' }}">{{ note.date | date: '%Y.%m.%d' }}</time>
+          <a href="{{ note.url | relative_url }}">{{ note.title | escape }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endif %}
 
 {% if page.news and site.announcements.enabled %}
   <section class="about-section">

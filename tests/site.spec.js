@@ -47,15 +47,16 @@ test("the 320px homepage leads directly to projects, research and the CV", async
   const highlights = page.getByRole("navigation", { name: "Highlights" });
   await expect(highlights.getByRole("link", { name: "CV" })).toBeInViewport();
   await expect(page.getByText("Data Systems Engineer", { exact: true })).toBeInViewport();
-  await expect(page.getByText("DB와 클라우드의 스토리지를 개발했고", { exact: false })).toBeInViewport();
+  await expect(page.getByText("지금은 기업 문서를 읽고 가공해 사람이 찾고 AI가 활용할 수 있게 하는 시스템을 개발합니다.")).toBeInViewport();
 
   await highlights.getByRole("link", { name: "Projects" }).click();
   await expect(page).toHaveURL(/#storage-projects$/);
   const projects = page.getByRole("region", { name: "Featured projects" });
   await expect(projects.getByRole("heading", { name: "Featured projects" })).toBeInViewport();
   await expect(projects.getByRole("link")).toHaveText(["Seahorse Cloud →", "AKB →", "Tmax Cloud Block Storage →", "Tibero Active Storage →"]);
+  await expect(projects.getByRole("listitem").first()).toContainText(/스토리지.*RAG.*vsync/);
   await expect(projects.locator(".project-summary-comparison")).toHaveText([
-    /Pinecone.*RAG/,
+    /Pinecone Database.*Pinecone Assistant/,
     /GBrain/,
     /Amazon EBS/,
     /Oracle ASM.*ZetaData.*Oracle Exadata/,
@@ -84,7 +85,7 @@ for (const width of [320, 768, 1346]) {
       ["/publications/", ".publications"],
       ["/projects/", ".project-summaries"],
       ["/projects/seahorse-cloud/", ".project-case-body"],
-      ["/blog/", ".post-list"],
+      ["/blog/", ".writing-list"],
       ["/blog/2026/vsync-table-context/", "#markdown-content"],
       ["/blog/2025/talk0/", "d-article > p"],
       ["/blog/2025/talk1/", "d-article > p"],
@@ -239,8 +240,15 @@ test("publications can be filtered, cleared and expanded with the keyboard", asy
 });
 
 test("the notes archive works and removed example routes return the site's 404", async ({ page }) => {
-  await page.goto("/blog/");
-  await page.getByRole("link", { name: "talks", exact: true }).first().click();
+  await page.goto("/");
+  const writing = page.getByRole("region", { name: "Writing" });
+  await expect(writing.getByRole("link", { name: "스캔한 표에서 65,000원만 검색되면" })).toBeVisible();
+  await expect(writing.getByRole("link", { name: "부끄러운 이직, 그리고 배운 것" })).toBeVisible();
+  await writing.getByRole("link", { name: "All notes" }).click();
+  await expect(page).toHaveURL(/\/blog\/$/);
+  await expect(page.getByRole("link", { name: "부끄러운 이직, 그리고 배운 것" })).toHaveCount(1);
+  await expect(page.getByRole("link", { name: "AI가 운영 매뉴얼의 옛 링크까지 고쳐도 될까" })).toHaveCount(0);
+  await page.getByRole("link", { name: "일과 삶", exact: true }).click();
   await expect(page).toHaveURL(/\/blog\/category\/talks\/$/);
   await expect(page.getByRole("link", { name: "부끄러운 이직, 그리고 배운 것" })).toBeVisible();
   const response = await page.goto("/teaching/");

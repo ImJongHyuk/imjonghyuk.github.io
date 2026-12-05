@@ -3,7 +3,6 @@ layout: about
 title: About
 permalink: /
 headline: Data Systems Engineer
-subtitle: DB와 클라우드의 스토리지를 개발했고, 지금은 기업 문서 검색과 AI 에이전트의 지식 시스템을 만듭니다. 데이터 프라이버시와 알고리즘 최적화를 연구해 박사학위를 받았습니다.
 description: Jong-Hyuk Im is a data systems engineer working on enterprise document processing and agent knowledge bases, with a background in distributed storage and applied cryptography.
 
 profile:
@@ -14,6 +13,6 @@ selected_papers: true # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
 ---
 
-Tmax에서 DB 무중단 백업과 클라우드 스토리지의 재해 복구를 설계했습니다. 지금은 Dnotitia에서 중단된 지점부터 다시 처리할 수 있는 문서 색인과 지식 갱신 시스템을 개발합니다.
+데이터가 다음에 어떻게 쓰일지를 생각하면, 저장하고 보호하는 방식도 달라집니다. 박사과정에서는 암호화된 데이터로 계산하는 방법을 연구했습니다. 이후 데이터베이스와 클라우드에 쓰이는 스토리지를 개발하며 운영 중인 데이터를 보관하고 복구하는 일을 맡았습니다.
 
-인하대 박사과정에서는 암호 연산을 최적화하고, 스마트폰 얼굴 인증과 스마트미터 과금에 적용해 검증했습니다.
+지금은 기업 문서를 읽고 가공해 사람이 찾고 AI가 활용할 수 있게 하는 시스템을 개발합니다. 문서에서 어떤 맥락을 살려 전달할지, 원본은 어디까지 보여줄지 함께 고민합니다.

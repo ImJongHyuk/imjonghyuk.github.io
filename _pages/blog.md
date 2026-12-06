@@ -2,6 +2,7 @@
 layout: page
 permalink: /blog/
 title: Re:Notes
+published: false
 nav_title: Writing
 nav: true
 nav_order: 4

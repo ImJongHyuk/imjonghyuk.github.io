@@ -39,14 +39,13 @@ rescue URI::InvalidURIError
   errors << "#{source} references invalid URL #{value.inspect}"
 end
 
-posts = %w[/blog/2025/talk0/ /blog/2025/talk1/]
-indexed_routes = %w[/ /cv/ /publications/ /projects/ /repositories/ /blog/] + posts
+indexed_routes = %w[/ /cv/ /publications/ /projects/ /repositories/]
 required = indexed_routes + %w[/feed.xml /sitemap.xml /404.html]
 required.each do |route|
   file = path_for.call(URI.join(origin, prefix + route))
   errors << "Missing required route #{route}" unless file&.file?
 end
-%w[assets/json/resume.json assets/pdf/example_pdf.pdf assets/jupyter/blog.ipynb.html].each do |path|
+%w[blog assets/json/resume.json assets/pdf/example_pdf.pdf assets/jupyter/blog.ipynb.html].each do |path|
   errors << "Unexpected public file #{path}" if output.join(path).exist?
 end
 
@@ -93,11 +92,7 @@ end
 if output.join('feed.xml').file?
   feed = Nokogiri::XML(output.join('feed.xml').read) { |parse| parse.strict.nonet }
   feed.remove_namespaces!
-  entries = feed.xpath('/feed/entry/link[@rel="alternate"]/@href').map(&:value)
-  entries.each { |url| check_link.call(url, origin, 'feed.xml') }
-  posts.each do |route|
-    errors << "Missing feed entry #{route}" unless entries.include?(URI.join(origin, prefix + route).to_s)
-  end
+  errors << 'Writing must stay out of the public feed' unless feed.xpath('/feed/entry').empty?
 end
 
 abort errors.uniq.sort.join("\n") unless errors.empty?

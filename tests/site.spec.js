@@ -85,10 +85,6 @@ for (const width of [320, 768, 1346]) {
       ["/publications/", ".publications"],
       ["/projects/", ".project-summaries"],
       ["/projects/seahorse-cloud/", ".project-case-body"],
-      ["/blog/", ".writing-list"],
-      ["/blog/2026/vsync-table-context/", "#markdown-content"],
-      ["/blog/2025/talk0/", "d-article > p"],
-      ["/blog/2025/talk1/", "d-article > p"],
     ];
 
     for (const [route, selector] of routes) {
@@ -146,13 +142,8 @@ test("project evidence is readable at 320px", async ({ page }) => {
     .toBeGreaterThanOrEqual(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 
-  await page.getByRole("link", { name: "문서별 결과와 표의 머리글을 남긴 방법" }).click();
-  await expect(page).toHaveURL("/blog/2026/vsync-table-context/");
-  await expect(page.getByRole("table", { name: "가상의 선박 검사 수수료표" })).toContainText("65,000원");
-  await expect(page.getByRole("table", { name: "문서별 상위 5개 검색 결과의 근거 포함률" })).toContainText("87%");
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
-  await page.getByRole("link", { name: "Seahorse Cloud 프로젝트로 돌아가기" }).click();
-  await expect(page).toHaveURL("/projects/seahorse-cloud/");
+  await expect(page.locator(".project-case-body")).toContainText("73%에서 87%");
+  await expect(page.getByRole("link", { name: "문서별 결과와 표의 머리글을 남긴 방법" })).toHaveCount(0);
 
   await page.goto("/projects/akb/");
   await expect(page.locator(".project-case-body h2").first()).toHaveText("원본 변경을 따라가는 AKB Flow");
@@ -239,31 +230,25 @@ test("publications can be filtered, cleared and expanded with the keyboard", asy
   await expect(disclosure).toHaveJSProperty("open", true);
 });
 
-test("the notes archive works and removed example routes return the site's 404", async ({ page }) => {
+test("writing stays out of the public navigation, search and feed", async ({ page }) => {
   await page.goto("/");
-  const writing = page.getByRole("region", { name: "Writing" });
-  await expect(writing.getByRole("link", { name: "스캔한 표에서 65,000원만 검색되면" })).toBeVisible();
-  await expect(writing.getByRole("link", { name: "부끄러운 이직, 그리고 배운 것" })).toBeVisible();
-  await writing.getByRole("link", { name: "All notes" }).click();
-  await expect(page).toHaveURL(/\/blog\/$/);
-  await expect(page.getByRole("link", { name: "부끄러운 이직, 그리고 배운 것" })).toHaveCount(1);
-  await expect(page.getByRole("link", { name: "AI가 운영 매뉴얼의 옛 링크까지 고쳐도 될까" })).toHaveCount(0);
-  await page.getByRole("link", { name: "일과 삶", exact: true }).click();
-  await expect(page).toHaveURL(/\/blog\/category\/talks\/$/);
-  await expect(page.getByRole("link", { name: "부끄러운 이직, 그리고 배운 것" })).toBeVisible();
-  const response = await page.goto("/teaching/");
-  expect(response.status()).toBe(404);
-  await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
-  await expect(page.locator('meta[http-equiv="refresh"]')).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Writing" })).toHaveCount(0);
+  await expect(page.getByRole("region", { name: "Writing" })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "RSS Feed" })).toHaveCount(0);
+  expect(await page.content()).not.toContain('"/blog/');
+  const feed = await page.request.get("/feed.xml");
+  expect(feed.ok()).toBe(true);
+  expect(await feed.text()).not.toMatch(/<entry[\s>]/);
 });
 
-for (const article of ["talk0", "talk1"]) {
-  test(`the published note ${article} renders offline`, async ({ page }) => {
-    await page.goto(`/blog/2025/${article}/`);
-    await expect(page.locator("d-title h1")).toBeVisible();
-    await expect(page.locator("d-article")).toBeVisible();
-  });
-}
+test("writing URLs and removed examples return the site's 404", async ({ page }) => {
+  for (const route of ["/blog/", "/blog/category/talks/", "/blog/2025/talk0/", "/blog/2025/talk1/", "/blog/2026/vsync-table-context/", "/teaching/"]) {
+    const response = await page.goto(route);
+    expect(response.status(), route).toBe(404);
+    await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
+    await expect(page.locator('meta[http-equiv="refresh"]')).toHaveCount(0);
+  }
+});
 
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });

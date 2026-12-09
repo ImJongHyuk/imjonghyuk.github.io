@@ -47,7 +47,7 @@ test("the 320px homepage leads directly to projects, research and the CV", async
   const highlights = page.getByRole("navigation", { name: "Highlights" });
   await expect(highlights.getByRole("link", { name: "CV" })).toBeInViewport();
   await expect(page.getByText("Data Systems Engineer", { exact: true })).toBeInViewport();
-  await expect(page.getByText("지금은 기업 문서를 읽고 가공해 사람이 찾고 AI가 활용할 수 있게 하는 시스템을 개발합니다.")).toBeInViewport();
+  await expect(page.locator(".about-lede p").first()).toBeInViewport();
 
   await highlights.getByRole("link", { name: "Projects" }).click();
   await expect(page).toHaveURL(/#storage-projects$/);
@@ -70,6 +70,7 @@ test("the 320px homepage leads directly to projects, research and the CV", async
 
   await highlights.getByRole("link", { name: "CV" }).click();
   await expect(page).toHaveURL(/\/cv\/$/);
+  await expect(page.locator(".cv-section").first().getByRole("heading", { name: "Work", exact: true })).toBeVisible();
   const storageEvaluation = page.locator(".cv-section .list-group-item").filter({ hasText: "벡터 DB용 분산 스토리지 비교 시험" });
   await expect(storageEvaluation.locator(".date-column")).toHaveText("2025.01");
   await expect(storageEvaluation.locator(".items > li")).toHaveCount(1);

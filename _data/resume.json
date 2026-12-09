@@ -1,27 +1,4 @@
 {
-  "basics": {
-    "name": "Jong-Hyuk Im",
-    "label": "Data Systems Engineer",
-    "image": "",
-    "email": "jonghyuk_im@naver.com",
-    "phone": "",
-    "url": "https://imjonghyuk.github.io/",
-    "summary": "Expertise in: <br>(1) Distributed storage systems and back-end developments, <br>(2) Security Algorithm implementation and optimization, <br>(3) Privacy-Enhancing Technologies (PETs) and applied cryptography.",
-    "location": {
-      "address": "",
-      "postalCode": "",
-      "city": "Suwon",
-      "countryCode": "KR",
-      "region": "Gyeonggi-do"
-    },
-    "profiles": [
-      {
-        "network": "LinkedIn",
-        "username": "Jong-Hyuk Im",
-        "url": "https://www.linkedin.com/in/imjonghyuk/"
-      }
-    ]
-  },
   "work": [
     {
       "name": "Dnotitia",
@@ -29,19 +6,14 @@
       "url": "https://www.dnotitia.com/",
       "startDate": "2025-01-01",
       "endDate": "Present",
-      "summary": "Seahorse Cloud에서 스토리지에 올라온 파일을 벡터 검색에 쓸 수 있는 데이터로 바꾸는 엔진 vsync를 설계·구현했습니다. 업로드와 문서 처리를 분리하고, SaaS에서 검증한 버전을 고객망에도 배포할 수 있도록 자동화 개발을 이끌었습니다. AKB에서는 원본이 바뀌면 지식을 갱신하는 실행 엔진을 설계하고 공개 제품의 문서 이력 저장소를 PostgreSQL로 전환했습니다.",
-      "highlights": [
-        "멀티모달 문서 처리와 벡터 검색",
-        "스토리지와 문서 처리의 독립 확장",
-        "지식 갱신과 문서 버전 관리"
-      ]
+      "summary": "Seahorse Cloud의 문서 처리 엔진 vsync를 설계하고 개발했습니다. 파일 수신과 문서 처리를 따로 확장할 수 있게 했고, 고객망 배포 자동화를 이끌었습니다. AKB에서는 원본 자료가 바뀌면 관련 문서를 갱신하는 엔진과 검토한 수정안을 반영하는 실행 구조를 개발했습니다. 공개 AKB의 기본 저장소를 PostgreSQL로 전환해 릴리스했습니다."
     },
     {
       "name": "Tmax Cloud · 클라우드 스토리지 개발",
       "position": "Software Engineer",
       "startDate": "2022-07-01",
       "endDate": "2024-11-26",
-      "summary": "가상 머신에 연결하는 블록 스토리지를 개발했습니다. 장애 뒤 가상 머신이 Ceph 복제본을 디스크로 다시 연결할 수 있도록 복구를 설계했고, 기존 볼륨 관리 방식으로 Dell PowerFlex도 쓸 수 있게 했습니다."
+      "summary": "Ceph 기반 블록 스토리지의 볼륨 연결과 복제 설정을 구현하고, 장애 뒤 가상 머신이 올바른 복제본을 쓰도록 복구 경로를 설계·구현했습니다. 이후 Dell PowerFlex를 같은 디스크 관리 흐름에 연결했습니다."
     },
     {
       "name": "Tmax Cloud · Tibero 스토리지 개발",
@@ -49,7 +21,163 @@
       "url": "https://www.tmaxtibero.com/",
       "startDate": "2020-07-01",
       "endDate": "2022-06-30",
-      "summary": "Tibero와 ZetaData에서 운영 중인 DB를 멈추지 않고 복제 볼륨으로 백업하는 기능을 설계·구현했습니다. 블록 데이터의 일치 여부를 검증하는 방식도 바꿨습니다. 별도의 7인 TF에서는 DBMS 패치 관리와 빌드·배포 자동화 개발을 이끌었습니다."
+      "summary": "Tibero Active Storage에서 운영 중인 DB를 멈추지 않고 백업하는 경로와 블록 검증 방식을 개발했습니다. 별도의 7인 TF에서는 DBMS 패치 관리 시스템과 빌드·배포 자동화 개발을 이끌었습니다."
+    }
+  ],
+  "projects": [
+    {
+      "name": "Seahorse Cloud · 멀티모달 문서 처리 엔진 vsync",
+      "url": "/projects/seahorse-cloud/",
+      "highlights": [
+        "스캔 문서는 페이지 구조를 파악해 본문·표·그림을 읽고, CSV·JSON은 행과 필드를 직접 읽어 같은 색인으로 보내는 엔진을 설계·구현했습니다.",
+        "표의 머리글과 본문의 장·절 경로를 남겨 검색 결과에 원문의 맥락을 보존했습니다. 판독이 중단되면 이미 읽은 부분부터 색인하고 실패한 페이지만 다시 처리하게 했습니다.",
+        "검색용 색인을 계속 쓰면서 기한이 지난 원본을 삭제할 수 있게 했습니다. 원본은 본문과 첨부의 색인이 모두 끝난 뒤에 삭제했습니다."
+      ],
+      "startDate": "2025-09-02",
+      "endDate": "Present"
+    },
+    {
+      "name": "AKB · 지식 갱신 엔진과 문서 저장소 설계",
+      "url": "/projects/akb/",
+      "highlights": [
+        "AKB Flow를 처음부터 설계·구현했습니다. 출처별 수집과 지식 갱신을 플러그인으로 나누고, 작업 예약과 중단된 갱신의 재처리는 공통 엔진에서 맡게 했습니다.",
+        "AKB Works에서 수정안을 생성하는 실행과 문서에 반영하는 권한을 분리했습니다. 검토 중 실행 환경이 바뀌어도 저장한 작업 상태에서 이어가게 했습니다.",
+        "공개 AKB에서는 여러 요청이 같은 문서나 경로에 쓸 때만 충돌을 조정하도록 PostgreSQL 저장소를 설계했습니다. 신규 설치에 기본 저장소로 릴리스하고, 기존 문서 이력과 접근 권한을 보존하는 이관 절차도 개발했습니다."
+      ]
+    },
+    {
+      "name": "Seahorse Cloud · SaaS와 고객망 배포 자동화",
+      "summary": "SaaS에서 검증한 버전을 고객망에도 설치할 수 있도록 배포 절차를 공통화했습니다.",
+      "highlights": [
+        "2인 팀에서 배포 자동화를 이끌었습니다. 9개 오퍼레이터와 13개 서비스의 환경별 설정을 배포 절차에서 분리해 한 도구로 설치하도록 했습니다.",
+        "신규 클러스터 등록과 배포를 분 단위로 단축하고 수작업 명령 수를 90% 줄였습니다. 고객망의 설치 절차를 현장 담당자에게 인계했습니다."
+      ],
+      "startDate": "2025-05-01",
+      "endDate": "Present"
+    },
+    {
+      "name": "Seahorse Cloud · 스토리지 게이트웨이와 임베딩 처리",
+      "summary": "파일 전송과 임베딩 처리의 부하에 맞춰 구성 요소를 각각 늘릴 수 있도록 개발했습니다.",
+      "highlights": [
+        "3인 팀에서 Rust로 S3 호환 게이트웨이를 개발하고, 저장소별 연동과 임베딩 작업을 분리했습니다. 임베딩 작업은 Kafka를 거쳐 워커로 전달했습니다.",
+        "임베딩 처리를 비동기로 바꾼 뒤 단일 코어 시험에서 이전 방식 대비 처리량이 3.2배로 늘었습니다."
+      ],
+      "startDate": "2025-03-01",
+      "endDate": "Present"
+    },
+    {
+      "name": "벡터 DB용 분산 스토리지 비교 시험",
+      "summary": "동일한 멀티노드 환경에서 벡터 DB의 저장소 후보를 비교했습니다.",
+      "highlights": ["Ceph·DAOS·Lustre·3FS를 멀티노드에 직접 구축하고 성능 비교 시험을 자동화했습니다."],
+      "startDate": "2025-01-01"
+    },
+    {
+      "name": "백엔드 서비스의 데이터 접근과 문서화 공통화",
+      "summary": "서비스마다 반복하던 데이터 접근과 API 문서 생성을 공통 라이브러리로 옮겼습니다.",
+      "highlights": [
+        "5인 팀에서 서비스마다 달랐던 데이터 접근과 보안 처리 방식을 공통 라이브러리로 옮겼습니다. 같은 규칙으로 API 문서를 생성할 수 있게 했습니다.",
+        "적용한 서비스의 데이터 접근·변환·서비스 로직에서 반복 코드를 평균 80% 이상 줄였습니다."
+      ],
+      "startDate": "2024-08-01",
+      "endDate": "2024-11-01"
+    },
+    {
+      "name": "Tmax Cloud · Ceph 기반 블록 스토리지와 재해 복구",
+      "url": "/projects/tmax-cloud-storage/",
+      "summary": "가상 머신의 디스크로 쓰는 블록 스토리지와 장애 후 연결 복구를 개발했습니다.",
+      "highlights": [
+        "6인 팀에서 Ceph 기반 블록 스토리지를 새로 개발하고, 가상 머신의 디스크 연결과 볼륨 복제 기능을 맡았습니다.",
+        "장애 뒤 가상 머신이 올바른 복제본을 다시 쓰도록, Ceph의 복제 상태를 확인하고 클라우드의 볼륨 연결 정보까지 복구하는 경로를 설계·구현했습니다."
+      ],
+      "startDate": "2022-07-01",
+      "endDate": "2024-11-01"
+    },
+    {
+      "name": "Tmax Cloud · Dell PowerFlex 연동",
+      "summary": "가상 머신의 기존 볼륨 관리 흐름에서 Dell PowerFlex를 선택할 수 있게 했습니다.",
+      "highlights": ["3인 팀에서 제품별 동작을 연동 계층에 두고, 기존의 디스크 생성·연결 요청을 PowerFlex에도 적용할 수 있게 했습니다."],
+      "startDate": "2024-04-01",
+      "endDate": "2024-05-01"
+    },
+    {
+      "name": "스토리지 컨트롤러용 C++ 비동기 서버 라이브러리",
+      "summary": "작업을 기다리는 스레드가 CPU를 계속 쓰는 문제를 줄였습니다.",
+      "highlights": [
+        "2인 팀에서 개발을 이끌었습니다. I/O 완료 이벤트를 처리하는 구조와 실행 대기열을 바꿔, 스레드가 작업을 반복해서 확인하며 CPU를 쓰는 문제를 줄였습니다.",
+        "대기 상태에서 측정한 CPU 사용률을 4%에서 0.35%로 줄였습니다."
+      ],
+      "startDate": "2022-08-01",
+      "endDate": "2023-09-01"
+    },
+    {
+      "name": "Tibero Active Storage · 무중단 백업과 데이터 검증",
+      "url": "/projects/tibero-active-storage/",
+      "summary": "Tibero와 ZetaData의 데이터베이스 스토리지에서 백업과 데이터 검증을 설계·구현했습니다.",
+      "highlights": [
+        "5인 팀에서 운영 데이터베이스는 기존 볼륨을 계속 사용하고, 백업은 복제 볼륨에서 수행하도록 설계·구현했습니다.",
+        "블록별 해시를 머클 트리로 묶고, 값이 다른 구간만 내려가며 비교했습니다. 기존 방식과의 비교 시험에서 검증 속도가 약 53배 빨라졌습니다."
+      ],
+      "startDate": "2020-07-01",
+      "endDate": "2022-06-01"
+    },
+    {
+      "name": "Tmax Cloud · DBMS 패치 관리와 빌드·배포 자동화",
+      "summary": "여러 DBMS 버전에 패치가 어떻게 적용되고 합쳐졌는지 추적하는 시스템을 개발했습니다.",
+      "highlights": [
+        "7인 TF에서 개발을 이끌었습니다. 패치 생성·병합 규칙과 버전 사이의 관계를 기록하는 데이터 구조를 설계했습니다.",
+        "기존 패치 정보 38,000건을 새 시스템으로 옮기고 여러 서버의 빌드·배포를 자동화했습니다."
+      ],
+      "startDate": "2020-08-01",
+      "endDate": "2021-04-01"
+    },
+    {
+      "name": "입찰값을 보호하는 P2P 전력 거래",
+      "summary": "전력 거래에서 입찰값을 보호하고 매칭 결과의 검증 가능성을 유지하는 연구입니다.",
+      "highlights": ["5인 연구팀에서 스마트미터용 함수암호 모듈을 최적화했습니다. 타원곡선 연산을 병렬화한 구현에서 페어링 연산 성능을 약 12배 높였습니다."],
+      "startDate": "2019-07-01",
+      "endDate": "2020-06-01"
+    },
+    {
+      "name": "함수암호를 이용한 프라이버시 보호 얼굴 인증",
+      "summary": "얼굴 특징을 그대로 공개하지 않고 유사도를 계산하는 방법을 연구했습니다.",
+      "highlights": ["4인 연구팀에서 유사도 계산에 맞는 함수암호를 골라 두 가지 내적 암호 모듈을 C++로 구현하고 환경별 성능을 비교했습니다."],
+      "startDate": "2018-05-01",
+      "endDate": "2020-04-01"
+    },
+    {
+      "name": "스마트폰 생체 인증 보안 분석",
+      "summary": "생체 정보가 노출될 수 있는 경계를 분석했습니다.",
+      "highlights": ["5인 연구팀에서 시판 스마트폰의 지문 인증을 분석했습니다. 생체 특징을 저장하고 인증에 쓰는 과정의 보안 요구사항을 정리했습니다."],
+      "startDate": "2015-01-01",
+      "endDate": "2015-12-01"
+    },
+    {
+      "name": "온라인 추측 공격을 고려한 비밀번호 인증",
+      "summary": "비밀번호 인증 프로토콜의 통신 부담을 줄이는 연구입니다.",
+      "highlights": ["4인 연구팀에서 동형암호와 일회용 서명을 결합해 안전성 조건을 유지하면서 통신 횟수를 절반으로 줄였습니다."],
+      "startDate": "2015-08-01",
+      "endDate": "2015-11-01"
+    },
+    {
+      "name": "네트워크 장비용 타원곡선 전자서명 구현",
+      "summary": "메모리와 벡터 연산이 제한된 장비에 맞춘 구현입니다.",
+      "highlights": ["3인 팀에서 외부 라이브러리 없이 C로 큰 정수 연산과 전자서명 모듈을 구현했습니다. 제한된 CPU와 메모리에서 실행되도록 연산과 데이터 배치를 조정했습니다."],
+      "startDate": "2015-01-01",
+      "endDate": "2015-06-01"
+    },
+    {
+      "name": "여러 값을 함께 처리하는 정수 기반 동형암호",
+      "summary": "한 암호문에 여러 평문을 담아 함께 처리하는 방식을 구현했습니다.",
+      "highlights": ["2인 연구팀에서 큰 정수의 모듈러 연산을 개선하고 반복 계산을 미리 수행해 암호화와 재암호화 비용을 줄였습니다."],
+      "startDate": "2014-01-01",
+      "endDate": "2014-06-01"
+    },
+    {
+      "name": "정수 기반 완전동형암호 구현과 최적화",
+      "summary": "정수 기반 동형암호의 구현 비용을 비교했습니다.",
+      "highlights": ["3인 연구팀에서 큰 정수를 나머지들의 조합으로 표현해 암호문 연산을 나누고, 중간 모듈러 연산을 늦추는 방식을 구현했습니다."],
+      "startDate": "2013-01-01",
+      "endDate": "2013-12-01"
     }
   ],
   "education": [
@@ -59,13 +187,7 @@
       "studyType": "PhD in Computer Science",
       "startDate": "2015-08-31",
       "endDate": "2020-08-22",
-      "courses": [
-        "Privacy-Enhancing Technologies",
-        "Applied Cryptography & Data Privacy",
-        "Implementation and Optimization of Security Algorithms",
-        "Homomorphic & Functional Encryption",
-        "Biometrics"
-      ]
+      "courses": ["스마트폰과 스마트미터에서 민감한 정보를 드러내지 않고 인증·과금하는 프로토콜을 연구하고, 실제 장치에서 동작을 검증했습니다."]
     },
     {
       "institution": "Inha University, Incheon, Korea",
@@ -73,90 +195,14 @@
       "studyType": "Master in Computer Science",
       "startDate": "2013-03-01",
       "endDate": "2015-08-31",
-      "courses": ["Implementation and Optimization of Security Algorithms", "Homomorphic Encryption", "Mobile Security"]
+      "courses": ["정수 기반 동형암호의 수 표현과 모듈러 연산을 최적화했습니다."]
     },
     {
       "institution": "Inha University, Incheon, Korea",
       "area": "Department of Computer and Information Engineering",
       "studyType": "Bachelor in Computer Science",
       "startDate": "2009-03-01",
-      "endDate": "2013-02-28",
-      "courses": ["Interned at the Information Security Lab (Supervisor: Professor. Mun-Kyu Lee)"]
-    }
-  ],
-  "skills": [
-    {
-      "name": "Languages (Proficient)",
-      "level": "Proficient",
-      "icon": "fa-solid fa-hashtag",
-      "keywords": ["C", "C++", "Python"]
-    },
-    {
-      "name": "Languages (Experienced)",
-      "level": "Experienced",
-      "icon": "fa-solid fa-hashtag",
-      "keywords": ["Bash", "SQL", "Java"]
-    },
-    {
-      "name": "Languages (Familiar)",
-      "level": "Familiar",
-      "icon": "fa-solid fa-hashtag",
-      "keywords": ["Rust", "Go", "JavaScript"]
-    },
-    {
-      "name": "Storage & Database",
-      "level": "Proficient",
-      "icon": "fa-solid fa-database",
-      "keywords": ["Ceph", "DAOS", "Lustre", "Tibero", "PostgreSQL", "Redis", "MinIO", "S3"]
-    },
-    {
-      "name": "DevOps & Infrastructure",
-      "level": "Proficient",
-      "icon": "fa-solid fa-server",
-      "keywords": ["Kubernetes", "Docker", "GitLab CI/CD", "Helm", "Kustomize", "AWS EKS"]
-    },
-    {
-      "name": "Frameworks & Libraries",
-      "level": "Proficient",
-      "icon": "fa-solid fa-code",
-      "keywords": ["FastAPI", "Express.js", "Boost", "OpenMP", "CMake", "Gradle", "uv"]
-    },
-    {
-      "name": "Cryptography & Security",
-      "level": "Proficient",
-      "icon": "fa-solid fa-shield-alt",
-      "keywords": ["GMP", "NTL", "MCL", "Intel SGX", "Homomorphic Encryption", "Functional Encryption", "Biometrics", "ZK-Proofs"]
-    },
-    {
-      "name": "Performance & Analysis",
-      "level": "Proficient",
-      "icon": "fa-solid fa-chart-line",
-      "keywords": ["Valgrind", "perf", "fio", "IO500", "MLPerf", "SPDK", "Grafana", "Prometheus"]
-    }
-  ],
-  "interests": [
-    {
-      "name": "Development",
-      "icon": "fa-solid fa-tag",
-      "keywords": [
-        "Distributed Storage Systems",
-        "Backend Development & Optimization",
-        "Cryptographic Library Development",
-        "Applied Cryptography Implementation",
-        "System Programming & Engineering"
-      ]
-    },
-    {
-      "name": "Research",
-      "icon": "fa-solid fa-tag",
-      "keywords": [
-        "Privacy-Enhancing Technologies (PETs)",
-        "Distributed Storage Architecture",
-        "Applied Cryptography",
-        "Homomorphic & Functional Encryption",
-        "Cryptographic Algorithm Optimization & Implementation",
-        "Backend & Systems Research"
-      ]
+      "endDate": "2013-02-28"
     }
   ],
   "publications": [
@@ -172,238 +218,50 @@
       "publisher": "Energies",
       "releaseDate": "2020-03",
       "url": "https://www.mdpi.com/1996-1073/13/6/1321",
-      "summary": "함수 암호를 사용하여 입찰 데이터를 보호하면서 스마트 컨트랙트를 통해 공개적으로 검증 가능한 피어 매칭을 보장하는 블록체인 기반 P2P 전력 거래 시스템을 제안했습니다."
+      "summary": "전력 거래 참여자의 입찰값을 보호하면서도 스마트 컨트랙트로 거래 매칭 결과를 확인할 수 있도록 함수암호를 적용한 공동연구입니다."
     },
     {
       "name": "Security analysis and improvement of fingerprint authentication for smartphones",
       "publisher": "Mobile Information Systems",
       "releaseDate": "2016-03",
       "url": "https://onlinelibrary.wiley.com/doi/10.1155/2016/8973828",
-      "summary": "스마트폰 지문 검증 서비스의 보안 분석을 통해 악의적인 앱이 프로세스 간 통신을 통해 지문 이미지를 추출하고 저장된 지문 특징을 복호화할 수 있는 취약점을 발견했으며, 이러한 위험을 완화하기 위한 안전한 바이오인식 설계 프레임워크를 제안했습니다."
+      "summary": "스마트폰 지문 인증에서 생체 정보가 노출될 수 있는 경계를 분석하고, 저장과 인증 과정에서 지켜야 할 보안 요구사항을 제안한 공동연구입니다."
     },
     {
       "name": "Privacy-preserving electricity billing system using functional encryption",
       "publisher": "Energies",
       "releaseDate": "2019-04",
       "url": "https://www.mdpi.com/1996-1073/12/7/1237",
-      "summary": "함수 암호를 사용한 프라이버시 보호 전력 요금 청구 방법을 제안했습니다. 측정 품질을 손상시키지 않으면서 데이터 프라이버시를 보장하며, 실제 스마트 미터 데이터를 사용한 프로토타입 시스템을 통해 실현 가능성을 입증했습니다."
+      "summary": "15분 단위 사용량을 요금에 반영하면서 전력회사에는 합산 요금만 공개하는 과금 방식을 설계했습니다. 시판 스마트미터와 서버에서 2시간분 사용량의 보고와 과금을 약 0.5초에 마쳤습니다."
     },
     {
       "name": "Secure power demand forecasting using regression analysis on Intel SGX",
       "publisher": "The Journal of Korean Institute of Next Generation Computing",
       "releaseDate": "2017-08",
       "url": "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART002260280",
-      "summary": "Intel SGX 내에서 회귀 분석을 사용한 안전한 전력 수요 예측 방법을 제안했습니다. 기존 프라이버시 보호 접근법 대비 더 낮은 평균 오차율을 달성하면서 사용자 프라이버시를 보장합니다."
+      "summary": "전력 수요 예측에서 입력 데이터를 보호하도록 Intel SGX 안에서 회귀 분석을 수행하는 방식을 연구했습니다."
     }
   ],
-  "projects": [
+  "skills": [
     {
-      "name": "Seahorse Cloud · 멀티모달 문서 처리 엔진 vsync",
-      "url": "/projects/seahorse-cloud/",
-      "highlights": [
-        "스캔 문서의 본문·표·그림과 구조화된 파일을 각 형식에 맞게 읽어 하나의 색인 과정으로 보내는 엔진을 설계·구현했습니다.",
-        "표의 행에 머리글을 붙이고, 본문에 장·절 경로를 남겨 검색 결과만 읽어도 원문의 맥락을 파악할 수 있게 했습니다.",
-        "이미 읽은 페이지를 먼저 색인하고 실패한 페이지만 다시 처리하도록 설계했습니다. 보존 기간이 지난 원본도 본문과 첨부의 색인이 모두 끝난 뒤에 삭제하도록 했습니다."
-      ],
-      "startDate": "2025-09-02",
-      "endDate": "Present"
+      "name": "개발 언어",
+      "icon": "fa-solid fa-code",
+      "keywords": ["Python, Rust, Java, C/C++"]
     },
     {
-      "name": "AKB · 지식 갱신 엔진과 문서 저장소 설계",
-      "url": "/projects/akb/",
-      "highlights": [
-        "AKB Flow를 처음부터 설계·구현했습니다. 자료를 수집하는 작업과 지식을 갱신하는 작업을 분리해, 중단된 갱신을 이어갈 수 있게 했습니다.",
-        "AKB Works의 초기 설계와 상주형 실행 구조를 맡았습니다. 에이전트가 제안한 문서 변경은 검토와 권한 확인을 거쳐 반영하도록 했습니다.",
-        "문서별로 동시 쓰기를 처리하는 PostgreSQL 저장소를 설계하고, Git의 문서 이력과 접근 권한을 보존하는 이관 절차를 구현했습니다. 신규 설치에는 PostgreSQL을 기본으로 릴리스했습니다.",
-        "BM25 키워드 색인 정리 중에도 검색할 수 있게 했습니다. 문서 100만 건 중 80만 건을 삭제한 재현 시험에서 정리 중 검색 응답 시간을 2.86초에서 1밀리초로 줄였습니다."
-      ]
+      "name": "스토리지와 데이터베이스",
+      "icon": "fa-solid fa-database",
+      "keywords": ["S3, Ceph, PostgreSQL, Tibero"]
     },
     {
-      "name": "Seahorse Cloud · SaaS와 고객망 배포 자동화",
-      "summary": "SaaS 환경에서 검증한 버전을 고객망에도 설치할 수 있도록 Kubernetes 배포 자동화를 설계했습니다.",
-      "highlights": [
-        "2인 팀에서 배포 자동화를 이끌었습니다. 9개 오퍼레이터와 13개 서비스의 환경별 설정을 분리하고 배포 절차는 하나로 묶었습니다.",
-        "신규 클러스터를 등록해 배포하기까지 걸리는 시간을 분 단위로 단축하고 수작업 명령 수를 90% 줄였습니다."
-      ],
-      "startDate": "2025-05-01",
-      "endDate": "Present"
+      "name": "데이터 처리와 배포",
+      "icon": "fa-solid fa-server",
+      "keywords": ["Kafka, Kubernetes, Kustomize"]
     },
     {
-      "name": "Seahorse Cloud · 스토리지 게이트웨이와 임베딩 처리",
-      "summary": "여러 저장소에 올라온 파일을 받아 임베딩 작업으로 넘기는 경로를 개발했습니다. 업로드와 임베딩 처리의 부하에 따라 각 구성 요소를 따로 늘릴 수 있게 했습니다.",
-      "highlights": [
-        "3인 팀에서 Rust로 S3 호환 업로드를 개발했습니다. 저장소별 연결을 분리하고 임베딩 작업을 Kafka로 넘겨, 업로드와 문서 처리 용량을 따로 늘릴 수 있게 했습니다.",
-        "임베딩 처리를 비동기로 바꿨습니다. 단일 코어 시험에서 이전 방식 대비 처리량이 3.2배로 늘었습니다."
-      ],
-      "startDate": "2025-03-01",
-      "endDate": "Present"
-    },
-    {
-      "name": "벡터 DB용 분산 스토리지 비교 시험",
-      "summary": "Seahorse의 저장소 후보를 비교하기 위한 멀티노드 평가",
-      "highlights": ["Ceph·DAOS·Lustre·3FS를 멀티노드에 직접 구축하고 성능 비교 시험을 자동화했습니다."],
-      "startDate": "2025-01-01"
-    },
-    {
-      "name": "백엔드 서비스의 데이터 접근과 문서화 공통화",
-      "summary": "서비스마다 반복하던 데이터 접근과 API 문서 생성을 공통 라이브러리로 옮겼습니다.",
-      "highlights": [
-        "5인 팀에서 공통 라이브러리 개발을 이끌었습니다. 데이터 접근과 오류 응답에 같은 보안 기준을 적용하고 OpenAPI 문서 생성을 자동화했습니다.",
-        "적용한 서비스의 데이터 접근·변환·서비스 로직에서 반복 코드를 평균 80% 이상 줄였습니다."
-      ],
-      "startDate": "2024-08-01",
-      "endDate": "2024-11-01"
-    },
-    {
-      "name": "Tmax Cloud · Ceph 기반 블록 스토리지와 재해 복구",
-      "url": "/projects/tmax-cloud-storage/",
-      "summary": "가상 머신의 디스크로 쓰는 블록 스토리지와 장애 후 연결 복구를 개발했습니다.",
-      "highlights": [
-        "6인 팀에서 Ceph 기반 블록 스토리지를 새로 개발하고, 가상 머신의 디스크 연결과 볼륨 복제 기능을 맡았습니다.",
-        "장애 후 가상 머신이 복제본을 다시 사용할 수 있도록 Ceph의 복제 상태와 클라우드의 볼륨 연결 정보를 함께 맞추는 복구 로직을 설계·구현했습니다."
-      ],
-      "startDate": "2022-07-01",
-      "endDate": "2024-11-01"
-    },
-    {
-      "name": "Tmax Cloud · Dell PowerFlex 연동",
-      "summary": "가상 머신의 기존 볼륨 관리 흐름에서 Dell PowerFlex를 선택할 수 있게 했습니다.",
-      "highlights": [
-        "3인 팀에서 클라우드의 디스크 생성·연결 요청을 PowerFlex에서 처리하는 컨트롤러를 개발하고, PowerFlex의 재해 복구 구조를 분석했습니다."
-      ],
-      "startDate": "2024-04-01",
-      "endDate": "2024-05-01"
-    },
-    {
-      "name": "스토리지 컨트롤러용 C++ 비동기 서버 라이브러리",
-      "summary": "스토리지 연동에 재사용하는 비동기 I/O 라이브러리의 자원 사용량을 줄였습니다.",
-      "highlights": [
-        "2인 팀에서 개발을 이끌었습니다. I/O 완료 이벤트를 처리하는 구조와 실행 대기열을 바꿔, 스레드가 작업을 반복해서 확인하며 CPU를 쓰는 문제를 줄였습니다.",
-        "대기 상태에서 측정한 CPU 사용률을 4%에서 0.35%로 줄였습니다."
-      ],
-      "startDate": "2022-08-01",
-      "endDate": "2023-09-01"
-    },
-    {
-      "name": "Tibero Active Storage · 무중단 백업과 데이터 검증",
-      "url": "/projects/tibero-active-storage/",
-      "summary": "Tibero와 ZetaData의 데이터베이스 스토리지에서 백업과 데이터 검증을 설계·구현했습니다.",
-      "highlights": [
-        "5인 팀에서 운영 데이터베이스는 기존 볼륨을 계속 사용하고, 백업은 복제 볼륨에서 수행하도록 설계·구현했습니다.",
-        "블록별 해시를 트리로 묶어 값이 다른 구간을 좁혀 가며 비교했습니다. 기존 검증 방식과 비교한 시험에서 검증 속도가 약 53배 빨라졌습니다."
-      ],
-      "startDate": "2020-07-01",
-      "endDate": "2022-06-01"
-    },
-    {
-      "name": "Tmax Cloud · DBMS 패치 관리와 빌드·배포 자동화",
-      "summary": "여러 DBMS 버전에 패치가 어떻게 적용되고 합쳐졌는지 추적하는 시스템을 개발했습니다.",
-      "highlights": [
-        "7인 TF에서 개발을 이끌었습니다. 패치 생성·병합 규칙과 버전 사이의 관계를 기록하는 데이터 구조를 설계했습니다.",
-        "기존 패치 정보 3만 8천 건을 새 체계로 옮기고, 바이너리를 여러 서버에서 빌드하고 배포하는 기능을 구축했습니다."
-      ],
-      "startDate": "2020-08-01",
-      "endDate": "2021-04-01"
-    },
-    {
-      "name": "블록체인 기반 P2P 전력 거래를 위한 프라이버시 보호 스마트 컨트랙트 기반 프로토콜 개발",
-      "summary": "스마트 그리드에서 블라인드 P2P 전력 거래를 구현하기 위해 블록체인의 스마트 컨트랙트를 활용한 프로토콜을 개발하고, 안전성과 실용성을 검증",
-      "highlights": [
-        "연구 개발 (총 5인)",
-        "스마트 미터의 함수 암호 모듈 최적화/병렬화를 통해 페어링 연산 성능을 약 12배 향상",
-        "SCI-E를 포함한 관련 논문 2건 발표",
-        "함수 암호 기반 전력 거래 프로토콜 설계에 참여하며, zk-SNARKs 등 ZKP를 활용해 Hawk, Zerocash와 성능을 비교",
-        "스마트 미터 기기를 위한 함수 암호 모듈을 최적화하여 BNCurve 기반 타원 곡선을 적용하고, 병렬 처리로 연산 성능을 약 12배 향상",
-        "피인용 80회 이상의 SCI-E 논문 1편을 포함한 논문 2편을 발표",
-        "Tech Stack: C++, Go, GMP, NTL, MCL, OpenMP"
-      ],
-      "startDate": "2019-07-01",
-      "endDate": "2020-06-01"
-    },
-    {
-      "name": "프라이버시 강화를 위한 함수 암호 기반의 얼굴 인증 기법 개발",
-      "summary": "함수 암호를 활용하여 Malicious Adversary에 대한 안전성을 보장하면서도 실용적인 성능을 갖춘 프라이버시 보호 얼굴 인증 기법 개발",
-      "highlights": [
-        "연구 개발 (총 4인)",
-        "함수 암호 기법 및 응용 연구, 최신 얼굴 인식 논문 90편 이상 분석",
-        "실용성을 고려한 얼굴 인식 기법과 함수 암호 선정·구현 후 환경별 벤치마크 수행",
-        "함수 암호 기법 논문 11편, 응용 논문 30편 이상 및 얼굴 인식·인증 논문 50편 이상 분석",
-        "얼굴 특징 벡터 유사도 함수와 이를 보호할 최적의 함수 암호 기법 도출",
-        "C++ 기반의 내적 함수 암호 모듈을 2가지 타입으로 구현, 논문 3편 발표 및 특허 1건 등록",
-        "Tech Stack: C++, Java, Python, GMP, NTL, PBC, MCL, OpenMP, OpenCV, dlib, JNI"
-      ],
-      "startDate": "2018-05-01",
-      "endDate": "2020-04-01"
-    },
-    {
-      "name": "스마트폰 상의 바이오인증 취약점 분석 및 안전한 바이오인증 시스템 설계 프레임워크 개발",
-      "summary": "리버싱을 통해 스마트폰 바이오인증 기술의 취약점을 분석하고, 안전한 바이오인증 시스템 설계 프레임워크를 개발",
-      "highlights": [
-        "취약점 분석 및 연구 개발 (총 5인)",
-        "지문 템플릿 복원을 포함해 스마트폰 바이오인증의 취약점 분석, 요구사항 수립, 통합 보안 프레임워크를 제안",
-        "스마트폰 바이오인증 시스템의 8개 공격 지점에서 발생 가능한 잠재적 보안 취약점을 분석하고, 이에 따른 보안 요구사항을 수립",
-        "실제 스마트 기기(Vega Secret Up)에서 동적 분석을 통해 지문 인식에 사용하는 공유 라이브러리(.so)를 특정하고, 지문 템플릿 파일 암호화의 취약점을 발견",
-        "취약한 방식으로 암호화된 지문 템플릿 파일을 복호화하여 minutiae points 정보를 추출하고, 이를 기반으로 지문 이미지를 성공적으로 복원",
-        "피인용 50회 이상의 SCI-E 논문 1편을 포함해 총 5편의 논문 발표, 최우수 논문상 1건 수상",
-        "Tech Stack: C++, Java, Android, IDA Pro, OpenCV, JNI"
-      ],
-      "startDate": "2015-01-01",
-      "endDate": "2015-12-01"
-    },
-    {
-      "name": "온라인 딕셔너리 공격에도 안전한 패스워드 인증 기법 개발",
-      "summary": "온라인 딕셔너리 공격에 강한 패스워드 인증 기법 개발",
-      "highlights": [
-        "연구 개발 (총 4인)",
-        "새로운 일회용 비밀키 기반 서명 프리미티브 제안 및 적용을 통해 프로토콜 통신 효율성 2배 이상 향상",
-        "온라인 딕셔너리 공격에 취약한 기존 비밀번호 저장 방식을 개선하고자, 동형 암호와 결합한 일회용 비밀키 기반 서명 프리미티브를 제안",
-        "제안한 서명 기법으로 통신 횟수를 절반으로 줄여 동일한 안전성을 유지하면서 프로토콜 통신 효율성을 2배 이상 개선하고 관련 논문 1편 발표 및 특허 1건 등록",
-        "Tech Stack: Python, Cryptography"
-      ],
-      "startDate": "2015-08-01",
-      "endDate": "2015-11-01"
-    },
-    {
-      "name": "네트워크 장비를 위한 ECC 기반 표준 디지털 서명 모듈 구현",
-      "summary": "네트워크 장비에서 사용할 고성능·경량의 표준 디지털 서명 모듈을 외부 라이브러리 없이 C 언어로 구현",
-      "highlights": [
-        "개발 (총 3인)",
-        "SIMD 미지원 CPU와 제한된 메모리 환경 적합한 구현을 통해 EC-KCDSA 알고리즘 성능을 오픈소스 대비 약 1.17배 향상",
-        "C 언어로 외부 라이브러리 없이 몽고메리 리덕션, Exponential Squaring 등의 알고리즘을 적용한 Big Number 및 ECC 모듈 구현",
-        "SIMD 없는 CPU 및 저메모리 환경을 고려해 고정사이즈 프리패칭, 타일링, 루프 언롤링 기법을 적용하여 캐시 히트율과 연산 집중도 향상",
-        "GMP 기반 ECC 오픈소스와 비교하여 PC 환경에서 모듈러 곱셈 시 최대 메모리 사용량 약 11% 절감",
-        "Tech Stack: C, GMP, perf"
-      ],
-      "startDate": "2015-01-01",
-      "endDate": "2015-06-01"
-    },
-    {
-      "name": "정수 기반 일괄 동형 암호의 구현 및 최적화 연구",
-      "summary": "정수 기반의 일괄(batch) 동형 암호를 최적화 및 병렬화 구현해 처리량 개선",
-      "highlights": [
-        "연구 개발 (총 2인)",
-        "CRT 기반 일괄 동형 암호를 위해 큰 정수 연산을 개선하고, 역원을 사전 계산하여 암호화 성능 최대 558배 향상, 병렬화로 처리량을 최대 7.9배 증대",
-        "중국인의 나머지 정리(CRT)를 적용해 단일 암호문에 여러 평문을 일괄 암호화하는 방식으로 구현 및 성능 분석 수행",
-        "큰 정수의 곱셈 및 리덕션의 개선을 위해 karatsuba 곱셈 및 몽고메리 리덕션, 역원의 사전 계산을 적용하여 암호화 최대 558배, 재암호화 최대 74배 성능 향상",
-        "논문 2건 발표 및 최우수 논문상 수상",
-        "Tech Stack: C, C++, OpenMP"
-      ],
-      "startDate": "2014-01-01",
-      "endDate": "2014-06-01"
-    },
-    {
-      "name": "정수 기반 완전 동형 암호 기법의 구현 및 최적화 연구",
-      "summary": "완전 동형 암호 연구 동향 서베이 및 정수 기반 완전 동형 암호를 C 언어로 구현하여 벤치마크, 성능 향상을 위한 최적화",
-      "highlights": [
-        "연구 개발 (총 3인)",
-        "완전 동형 암호에 RNS를 도입해 암호문 축소·분할 및 지연 모듈러 연산으로 암호화 성능 약 8.2배 개선",
-        "Lattice, 정수, LWE 기반의 주요 완전 동형 암호 논문 22건을 분석하고,연구과제 보고서 작성 및 관련 논문 4편 발표로 과제 목표 달성",
-        "정수 기반 완전 동형 암호 기법을 GMP 기반의 C 모듈로 최적 구현하여, 암호화 및 재암호화 수행 시간을 요구 사항보다 약 32%, 17% 추가 단축",
-        "누적 동형 연산의 성능 향상을 위해 RNS를 도입하여 암호문 크기를 축소하고, 모듈러 연산을 지연시킨 후 복원하는 방식으로 암호화 성능을 약 7.9배 향상",
-        "Tech Stack: C, C++, Python, Magma"
-      ],
-      "startDate": "2013-01-01",
-      "endDate": "2013-12-01"
+      "name": "응용 암호",
+      "icon": "fa-solid fa-lock",
+      "keywords": ["동형암호, 함수암호"]
     }
   ],
   "patents": [
@@ -482,6 +340,54 @@
       "date": "2014-07",
       "awarder": "미추홀창업나래한마당",
       "summary": "창업 관련 성과로 인천정보산업진흥원장상 수상"
+    }
+  ],
+  "basics": {
+    "name": "Jong-Hyuk Im",
+    "label": "Data Systems Engineer",
+    "image": "",
+    "email": "jonghyuk_im@naver.com",
+    "phone": "",
+    "url": "https://imjonghyuk.github.io/",
+    "summary": "기업 문서 처리와 지식 갱신 시스템을 설계·개발합니다. 데이터베이스·클라우드 스토리지 개발과 데이터 프라이버시 연구를 해왔습니다.",
+    "location": {
+      "address": "",
+      "postalCode": "",
+      "city": "Suwon",
+      "countryCode": "KR",
+      "region": "Gyeonggi-do"
+    },
+    "profiles": [
+      {
+        "network": "LinkedIn",
+        "username": "Jong-Hyuk Im",
+        "url": "https://www.linkedin.com/in/imjonghyuk/"
+      }
+    ]
+  },
+  "interests": [
+    {
+      "name": "Development",
+      "icon": "fa-solid fa-tag",
+      "keywords": [
+        "Distributed Storage Systems",
+        "Backend Development & Optimization",
+        "Cryptographic Library Development",
+        "Applied Cryptography Implementation",
+        "System Programming & Engineering"
+      ]
+    },
+    {
+      "name": "Research",
+      "icon": "fa-solid fa-tag",
+      "keywords": [
+        "Privacy-Enhancing Technologies (PETs)",
+        "Distributed Storage Architecture",
+        "Applied Cryptography",
+        "Homomorphic & Functional Encryption",
+        "Cryptographic Algorithm Optimization & Implementation",
+        "Backend & Systems Research"
+      ]
     }
   ],
   "references": [

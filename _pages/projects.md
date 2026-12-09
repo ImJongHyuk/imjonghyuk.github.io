@@ -3,7 +3,7 @@ layout: page
 title: Projects
 permalink: /projects/
 portfolio_heading: true
-description: 문서 저장과 검색, 데이터 파이프라인, 데이터베이스 스토리지에서 맡았던 작업입니다.
+description: 기업 문서가 AI에 전달되고 갱신되는 과정부터, 운영 중인 데이터를 백업하고 복구하는 스토리지까지 맡아 개발했습니다.
 nav: true
 nav_order: 3
 ---

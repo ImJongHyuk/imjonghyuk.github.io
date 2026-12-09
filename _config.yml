@@ -8,7 +8,7 @@ middle_name:
 last_name: Im
 email: jonghyuk_im@naver.com
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Software engineer and researcher, Jong-Hyuk Im, Ph.D., specializing in privacy-enhancing technologies, applied cryptography, and storage systems.
+  Jong-Hyuk Im, Ph.D. designs data systems for enterprise document processing and agent knowledge, with experience in storage engineering and applied cryptography.
 footer_text:
 keywords: Jong-Hyuk, privacy, crypto, phd, developer, backend, storage, academic-website, portfolio-website # add your own keywords or leave empty
 lang: ko # the language of your site (for example: en, fr, cn, ru, etc.)
@@ -111,7 +111,7 @@ youtube_id: # your youtube channel id (youtube.com/@<youtube_id>)
 zotero_username: # your zotero username
 
 contact_note: >
-  I would appreciate it if you could contact me via email or LinkedIn message.
+  이메일이나 LinkedIn으로 연락하실 수 있습니다.
 
 # -----------------------------------------------------------------------------
 # Analytics and search engine verification
@@ -606,16 +606,14 @@ third_party_libraries:
 
 # Sections of _data/resume.json to display in the CV.
 jsonresume:
-  - basics
   - work
-  - education
-  - skills
-  - interests
-  - publications
   - projects
+  - education
+  - publications
+  - skills
   - patents
   - awards
-  - references
+  - basics
 
 # Distll Post Indroduction Section
 introduction:

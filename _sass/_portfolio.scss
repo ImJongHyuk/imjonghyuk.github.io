@@ -718,3 +718,13 @@ html[data-theme="dark"] {
     margin-top: 0.85rem;
   }
 }
+
+@media (max-width: 575.98px) {
+  .about-intro {
+    grid-template-areas:
+      "title portrait"
+      "headline headline"
+      "links links"
+      "lede lede";
+  }
+}
